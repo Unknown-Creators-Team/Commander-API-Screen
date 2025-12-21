@@ -12,8 +12,16 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@v2
 
+            - name: Copy files
+              run: |
+                  cp LICENSE Commander-API-Screen-BP/
+                  cp LICENSE Commander-API-Screen-RP/
+                  cp README.md Commander-API-Screen-BP/
+                  cp README.md Commander-API-Screen-RP/
+                  rm LICENSE README.md
+
             - name: Zip the code
-              run: zip -r source_code.zip . -i Commander-API-Screen-BP/\* Commander-API-Screen-RP/\* LICENSE README.md
+              run: zip -r source_code.zip . -i Commander-API-Screen-BP/\* Commander-API-Screen-RP/\*
 
             - name: Rename the file
               run: |
