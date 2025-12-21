@@ -1,0 +1,26 @@
+{
+    "format_version": 2,
+    "metadata": {
+        "authors": ["Nano191225"]
+    },
+    "header": {
+        "name": "Commander API Screen (B)",
+        "description": "マインクラフトのUIを拡張します。",
+        "min_engine_version": [1, 21, 120],
+        "uuid": "73e8fa11-4503-43ed-af27-c009b42aa9fd",
+        "version": [1, 0, 2]
+    },
+    "modules": [
+        {
+            "type": "data",
+            "uuid": "140c122e-8c44-4555-952e-9e9e80c323fd",
+            "version": [1, 0, 0]
+        }
+    ],
+    "dependencies": [
+        {
+            "uuid": "57c0cb4e-3fd0-463b-8a1a-7f690a892061",
+            "version": [1, 0, 2]
+        }
+    ]
+}

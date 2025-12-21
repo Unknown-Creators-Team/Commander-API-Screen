@@ -1,0 +1,26 @@
+{
+    "format_version": 2,
+    "metadata": {
+        "authors": ["wako3932"]
+    },
+    "header": {
+        "name": "Commander API Screen (R)",
+        "description": "マインクラフトのUIを拡張します。",
+        "min_engine_version": [1, 21, 120],
+        "uuid": "57c0cb4e-3fd0-463b-8a1a-7f690a892061",
+        "version": [1, 0, 2]
+    },
+    "modules": [
+        {
+            "type": "resources",
+            "uuid": "3d6902c1-6934-43ea-840e-e899b0dd0382",
+            "version": [1, 0, 0]
+        }
+    ],
+    "dependencies": [
+        {
+            "uuid": "73e8fa11-4503-43ed-af27-c009b42aa9fd",
+            "version": [1, 0, 2]
+        }
+    ]
+}
