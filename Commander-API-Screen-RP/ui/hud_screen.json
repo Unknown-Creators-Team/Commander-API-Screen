@@ -1,7 +1,17 @@
 {
     "namespace": "hud",
     "hud_title_text": {
-        "ignored": true
+        "alpha":1,
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "((('§!' + #hud_title_text_string) - '§Ø') = ('§!' + #hud_title_text_string))",
+                "target_property_name": "#visible"
+            }
+        ]
     },
     "boss_health_grid@capi_bossbar.bossbar_box": {},
     "root_panel": {
@@ -18,39 +28,9 @@
                     },
                     {
                         "bossbar_cache@capi_bossbar.bossbar_cache": {}
-                    },
-                    {
-                        "image_factory": {
-                            "type": "panel",
-                            "factory": {
-                                "name": "hud_apple_factory",
-                                "control_name": "hud.hud_apple"
-                            },
-                            "bindings": [
-                                {
-                                    "binding_name": "#hud_title_text_string",
-                                    "binding_name_override": "#trigger"
-                                },
-                                {
-                                    "binding_type": "view",
-                                    "source_property_name": "(#trigger = 'START') * 1",
-                                    "target_property_name": "#collection_length"
-                                }
-                            ]
-                        }
                     }
                 ]
             }
         ]
-    },
-            
-                "hud_apple": {
-                    "type": "image",
-                    "texture": "textures/items/apple",
-                    "size": [
-                        32,
-                        32
-                    ]
-                }
-            
+    }
 }
