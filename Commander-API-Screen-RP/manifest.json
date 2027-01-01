@@ -4,11 +4,11 @@
         "authors": ["wako3932"]
     },
     "header": {
-        "name": "Commander API Screen (R)",
+        "name": "Commander API Screen (R) v1.1.0",
         "description": "マインクラフトのUIを拡張します。",
         "min_engine_version": [1, 21, 120],
         "uuid": "57c0cb4e-3fd0-463b-8a1a-7f690a892061",
-        "version": [1, 0, 2]
+        "version": [1, 1, 0]
     },
     "modules": [
         {

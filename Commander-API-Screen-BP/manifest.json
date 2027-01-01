@@ -4,11 +4,11 @@
         "authors": ["Nano191225"]
     },
     "header": {
-        "name": "Commander API Screen (B)",
+        "name": "Commander API Screen (B) v1.1.0",
         "description": "マインクラフトのUIを拡張します。",
         "min_engine_version": [1, 21, 120],
         "uuid": "73e8fa11-4503-43ed-af27-c009b42aa9fd",
-        "version": [1, 0, 2]
+        "version": [1, 1, 0]
     },
     "modules": [
         {
