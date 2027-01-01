@@ -1,0 +1,221 @@
+{
+    "namespace": "capi_bossbar",
+    "text_cache": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#preserved_text",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hud_title_text_string = #preserved_text) and not ((('§!' + #hud_title_text_string) - $update_string) = ('§!' + #hud_title_text_string)))",
+                "target_property_name": "#visible"
+            }
+        ]
+    },
+    "box": {
+        "type": "panel",
+        "size": [
+            182,
+            20
+        ],
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "controls": [
+            {
+                "text_panel": {
+                    "type": "panel",
+                    "size": [
+                        "100%",
+                        "100%c"
+                    ],
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    "controls": [
+                        {
+                            "preserved_text": {
+                                "type": "label",
+                                "layer": 2,
+                                "text": "#text",
+                                "shadow": true,
+                                "anchor_from": "top_middle",
+                                "anchor_to": "top_middle",
+                                "bindings": [
+                                    {
+                                        "binding_type": "view",
+                                        "source_control_name": "$control_name",
+                                        "source_property_name": "(('§!' + #preserved_text) - ('%.10s' * #preserved_text))",
+                                        "target_property_name": "#text"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "empty_progress_bar": {
+                    "type": "image",
+                    "texture": "textures/ui/empty_progress_bar",
+                    "size": [
+                        182,
+                        5
+                    ],
+                    "offset": [
+                        0,
+                        10
+                    ],
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    "layer": 1,
+                    "controls": [
+                        {
+                            "progress_bar": {
+                                "type": "image",
+                                "layer": 2,
+                                "clip_direction": "left",
+                                "clip_pixelperfect": false,
+                                "color": [
+                                    1,
+                                    0,
+                                    1
+                                ],
+                                "$one": 1,
+                                "$max": 255.0,
+                                "texture": "textures/ui/filled_progress_bar",
+                                "bindings": [
+                                    {
+                                        "binding_type": "view",
+                                        "source_control_name": "$control_name",
+                                        "source_property_name": "(((#preserved_text - $update_string) - (#preserved_text - ('%.10s' * #preserved_text))) * $one)",
+                                        "target_property_name": "#current"
+                                    },
+                                    {
+                                        "binding_type": "view",
+                                        "source_property_name": "(($max - #current) / $max)",
+                                        "target_property_name": "#clip_ratio"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "$control_name",
+                "source_property_name": "(not (('§!' + #preserved_text) - $update_string = '§!'))",
+                "target_property_name": "#visible"
+            }
+        ]
+    },
+    "bossbar_cache": {
+        "type": "panel",
+        "controls": [
+            {
+                "1bossbar_cache@capi_bossbar.text_cache": {
+                    "$update_string": "§Øbb1"
+                }
+            },
+            {
+                "2bossbar_cache@capi_bossbar.text_cache": {
+                    "$update_string": "§Øbb2"
+                }
+            },
+            {
+                "3bossbar_cache@capi_bossbar.text_cache": {
+                    "$update_string": "§Øbb3"
+                }
+            },
+            {
+                "4bossbar_cache@capi_bossbar.text_cache": {
+                    "$update_string": "§Øbb4"
+                }
+            },
+            {
+                "5bossbar_cache@capi_bossbar.text_cache": {
+                    "$update_string": "§Øbb5"
+                }
+            }
+        ]
+    },
+    "bossbar_box": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "clips_children": true,
+        "offset": [
+            0,
+            2
+        ],
+        "size": [
+            182,
+            100
+        ],
+        "controls": [
+            {
+                "1bossbar_box@capi_bossbar.box": {
+                    "$control_name": "1bossbar_cache",
+                    "$update_string": "§Øbb1"
+                }
+            },
+            {
+                "2bossbar_box@capi_bossbar.box": {
+                    "$control_name": "2bossbar_cache",
+                    "$update_string": "§Øbb2"
+                }
+            },
+            {
+                "3bossbar_box@capi_bossbar.box": {
+                    "$control_name": "3bossbar_cache",
+                    "$update_string": "§Øbb3"
+                }
+            },
+            {
+                "4bossbar_box@capi_bossbar.box": {
+                    "$control_name": "4bossbar_cache",
+                    "$update_string": "§Øbb4"
+                }
+            },
+            {
+                "5bossbar_box@capi_bossbar.box": {
+                    "$control_name": "5bossbar_cache",
+                    "$update_string": "§Øbb5"
+                }
+            },
+            {
+                "boss_health_grid": {
+                    "type": "grid",
+                    "grid_dimension_binding": "#boss_grid_dimension",
+                    "grid_item_template": "hud.boss_health_panel",
+                    "grid_fill_direction": "vertical",
+                    "collection_name": "boss_bars",
+                    "anchor_to": "top_middle",
+                    "anchor_from": "top_middle",
+                    "size": [
+                        182,
+                        100
+                    ],
+                    "bindings": [
+                        {
+                            "binding_name": "(not #on_new_death_screen)",
+                            "binding_name_override": "#visible"
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

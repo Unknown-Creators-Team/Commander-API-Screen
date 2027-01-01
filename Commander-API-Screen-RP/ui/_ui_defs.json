@@ -1,0 +1,7 @@
+{
+  // Alphabetical order please :)
+  "ui_defs": [
+    "ui/capi_bossbar.json",
+    "ui/capi_label.json"
+  ]
+}

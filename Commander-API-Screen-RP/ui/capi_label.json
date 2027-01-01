@@ -1,0 +1,375 @@
+{
+    "namespace": "capi_label",
+        "preserved_text": {
+        "type": "label",
+        "layer": 2,
+        "text": "#text",
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "$control_name",
+                "source_property_name": "(('§!' + #preserved_text) - $update_string)",
+                "target_property_name": "#text"
+            }
+        ]
+    },
+    "text_cache": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#preserved_text",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hud_title_text_string = #preserved_text) and not ((('§!' + #hud_title_text_string) - $update_string) = ('§!' + #hud_title_text_string)))",
+                "target_property_name": "#visible"
+            }
+        ]
+    },
+    "box": {
+        "type": "image",
+        "texture": "textures/ui/Black",
+        "size": [
+            "100%c + 12px",
+            "100%c + 5px"
+        ],
+        "layer": 1,
+        "alpha": "#alpha",
+        "controls": [
+            {
+                "text@capi_label.preserved_text": {}
+            }
+        ],
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "$control_name",
+                "source_property_name": "(not (('§!' + #preserved_text) - $update_string = '§!'))",
+                "target_property_name": "#visible"
+            },
+            {
+                "binding_name": "#hud_text_background_alpha",
+                "binding_name_override": "#alpha"
+            }
+        ]
+    },
+    "Chamfer_box": {
+        "type": "panel",
+        "size": [
+            "100%c",
+            0
+        ],
+        "controls": [
+            {
+                "box": {
+                    "type": "panel",
+                    "size": [
+                        "100%c + 8px",
+                        "100%c + 12px"
+                    ],
+                    "anchor_from": "center",
+                    "anchor_to": "$tob",
+                    "controls": [
+                        {
+                            "background": {
+                                "type": "image",
+                                "texture": "textures/ui/hud_tip_text_background",
+                                "size": [
+                                    "100%c + 12px",
+                                    "100%c + 5px"
+                                ],
+                                "layer": 1,
+                                "alpha": "#alpha",
+                                "controls": [
+                                    {
+                                        "text@capi_label.preserved_text": {}
+                                    }
+                                ],
+                                "bindings": [
+                                    {
+                                        "binding_name": "#hud_text_background_alpha",
+                                        "binding_name_override": "#alpha"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "$control_name",
+                            "source_property_name": "(not (('§!' + #preserved_text) - $update_string = '§!'))",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "text_box_panel": {
+        "type": "stack_panel",
+        "orientation": "horizontal",
+        "size": [
+            "100%c",
+            "100%cm"
+        ],
+        "controls": [
+            {
+                "box_5@capi_label.Chamfer_box": {
+                    "$control_name": "($pos + '_box_text_cache_5')",
+                    "$update_string": "('§Ø' + $pos + '5')"
+                }
+            },
+            {
+                "box_4@capi_label.Chamfer_box": {
+                    "$control_name": "($pos + '_box_text_cache_4')",
+                    "$update_string": "('§Ø' + $pos + '4')"
+                }
+            },
+            {
+                "box_3@capi_label.Chamfer_box": {
+                    "$control_name": "($pos + '_box_text_cache_3')",
+                    "$update_string": "('§Ø' + $pos + '3')"
+                }
+            },
+            {
+                "box_2@capi_label.Chamfer_box": {
+                    "$control_name": "($pos + '_box_text_cache_2')",
+                    "$update_string": "('§Ø' + $pos + '2')"
+                }
+            },
+            {
+                "box_1@capi_label.Chamfer_box": {
+                    "$control_name": "($pos + '_box_text_cache_1')",
+                    "$update_string": "('§Ø' + $pos + '1')"
+                }
+            }
+        ]
+    },
+    "label_cache": {
+        "type": "panel",
+        "controls": [
+            {
+                " r_box_text_cache@capi_label.text_cache": {
+                    "$update_string": "§Ø r1"
+                }
+            },
+            {
+                " l_box_text_cache@capi_label.text_cache": {
+                    "$update_string": "§Ø l1"
+                }
+            },
+            {
+                "tr_box_text_cache_1@capi_label.text_cache": {
+                    "$update_string": "§Øtr1"
+                }
+            },
+            {
+                "tr_box_text_cache_2@capi_label.text_cache": {
+                    "$update_string": "§Øtr2"
+                }
+            },
+            {
+                "tr_box_text_cache_3@capi_label.text_cache": {
+                    "$update_string": "§Øtr3"
+                }
+            },
+            {
+                "tr_box_text_cache_4@capi_label.text_cache": {
+                    "$update_string": "§Øtr4"
+                }
+            },
+            {
+                "tr_box_text_cache_5@capi_label.text_cache": {
+                    "$update_string": "§Øtr5"
+                }
+            },
+            {
+                "br_box_text_cache_1@capi_label.text_cache": {
+                    "$update_string": "§Øbr1"
+                }
+            },
+            {
+                "br_box_text_cache_2@capi_label.text_cache": {
+                    "$update_string": "§Øbr2"
+                }
+            },
+            {
+                "br_box_text_cache_3@capi_label.text_cache": {
+                    "$update_string": "§Øbr3"
+                }
+            },
+            {
+                "br_box_text_cache_4@capi_label.text_cache": {
+                    "$update_string": "§Øbr4"
+                }
+            },
+            {
+                "br_box_text_cache_5@capi_label.text_cache": {
+                    "$update_string": "§Øbr5"
+                }
+            },
+            {
+                "tl_box_text_cache_1@capi_label.text_cache": {
+                    "$update_string": "§Øtl1"
+                }
+            },
+            {
+                "tl_box_text_cache_2@capi_label.text_cache": {
+                    "$update_string": "§Øtl2"
+                }
+            },
+            {
+                "tl_box_text_cache_3@capi_label.text_cache": {
+                    "$update_string": "§Øtl3"
+                }
+            },
+            {
+                "tl_box_text_cache_4@capi_label.text_cache": {
+                    "$update_string": "§Øtl4"
+                }
+            },
+            {
+                "tl_box_text_cache_5@capi_label.text_cache": {
+                    "$update_string": "§Øtl5"
+                }
+            },
+            {
+                "bl_box_text_cache_1@capi_label.text_cache": {
+                    "$update_string": "§Øbl1"
+                }
+            },
+            {
+                "bl_box_text_cache_2@capi_label.text_cache": {
+                    "$update_string": "§Øbl2"
+                }
+            },
+            {
+                "bl_box_text_cache_3@capi_label.text_cache": {
+                    "$update_string": "§Øbl3"
+                }
+            },
+            {
+                "bl_box_text_cache_4@capi_label.text_cache": {
+                    "$update_string": "§Øbl4"
+                }
+            },
+            {
+                "bl_box_text_cache_5@capi_label.text_cache": {
+                    "$update_string": "§Øbl5"
+                }
+            },
+            {
+                " t_box_text_cache_1@capi_label.text_cache": {
+                    "$update_string": "§Ø t1"
+                }
+            },
+            {
+                " t_box_text_cache_2@capi_label.text_cache": {
+                    "$update_string": "§Ø t2"
+                }
+            },
+            {
+                " t_box_text_cache_3@capi_label.text_cache": {
+                    "$update_string": "§Ø t3"
+                }
+            },
+            {
+                " t_box_text_cache_4@capi_label.text_cache": {
+                    "$update_string": "§Ø t4"
+                }
+            },
+            {
+                " t_box_text_cache_5@capi_label.text_cache": {
+                    "$update_string": "§Ø t5"
+                }
+            }
+        ]
+    },
+    "text_box": {
+        "type": "panel",
+        "controls": [
+            {
+                "middle_right_text_box@capi_label.box": {
+                    "$control_name": " r_box_text_cache",
+                    "$update_string": "§Ø r1",
+                    "anchor_from": "right_middle",
+                    "anchor_to": "right_middle"
+                }
+            },
+            {
+                "middle_left_text_box@capi_label.box": {
+                    "$control_name": " l_box_text_cache",
+                    "$update_string": "§Ø l1",
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
+                }
+            },
+            {
+                "top_right_text_box_panel_classic@capi_label.text_box_panel": {
+                    "$pos": "tr",
+                    "$tob": "top_middle",
+                    "offset": [
+                        -4,
+                        0
+                    ],
+                    "anchor_from": "top_right",
+                    "anchor_to": "top_right"
+                }
+            },
+            {
+                "bottom_right_text_box_panel_classic@capi_label.text_box_panel": {
+                    "$pos": "br",
+                    "$tob": "bottom_middle",
+                    "offset": [
+                        -4,
+                        0
+                    ],
+                    "anchor_from": "bottom_right",
+                    "anchor_to": "bottom_right"
+                }
+            },
+            {
+                "top_left_text_box_panel_classic@capi_label.text_box_panel": {
+                    "$pos": "tl",
+                    "$tob": "top_middle",
+                    "offset": [
+                        4,
+                        0
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left"
+                }
+            },
+            {
+                "bottom_left_right_text_box_panel_classic@capi_label.text_box_panel": {
+                    "$pos": "bl",
+                    "$tob": "bottom_middle",
+                    "offset": [
+                        4,
+                        0
+                    ],
+                    "anchor_from": "bottom_left",
+                    "anchor_to": "bottom_left"
+                }
+            },
+            {
+                "top_middle_text_box_panel_classic@capi_label.text_box_panel": {
+                    "$pos": " t",
+                    "$tob": "top_middle",
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle"
+                }
+            }
+        ]
+    }
+}

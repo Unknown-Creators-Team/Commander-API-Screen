@@ -1,172 +1,9 @@
 {
     "namespace": "hud",
-    "preserved_text": {
-        "type": "label",
-        "layer": 2,
-        "text": "#text",
-        "bindings": [
-            {
-                "binding_type": "view",
-                "source_control_name": "$control_name",
-                "source_property_name": "(('§!' + #preserved_text) - $update_string)",
-                "target_property_name": "#text"
-            }
-        ]
-    },
-    "box": {
-        "type": "image",
-        "texture": "textures/ui/Black",
-        "size": [
-            "100%c + 12px",
-            "100%c + 5px"
-        ],
-        "layer": 1,
-        "alpha": "#alpha",
-        "controls": [
-            {
-                "text@hud.preserved_text": {}
-            }
-        ],
-        "bindings": [
-            {
-                "binding_type": "view",
-                "source_control_name": "$control_name",
-                "source_property_name": "(not (('§!' + #preserved_text) - $update_string = '§!'))",
-                "target_property_name": "#visible"
-            },
-            {
-                "binding_name": "#hud_text_background_alpha",
-                "binding_name_override": "#alpha"
-            }
-        ]
-    },
-    "Chamfer_box": {
-        "type": "panel",
-        "size": [
-            "100%c",
-            0
-        ],
-        "controls": [
-            {
-                "box": {
-                    "type": "panel",
-                    "size": [
-                        "100%c + 8px",
-                        "100%c + 12px"
-                    ],
-                    "anchor_from": "center",
-                    "anchor_to": "$tob",
-                    "controls": [
-                        {
-                            "background": {
-                                "type": "image",
-                                "texture": "textures/ui/hud_tip_text_background",
-                                "size": [
-                                    "100%c + 12px",
-                                    "100%c + 5px"
-                                ],
-                                "layer": 1,
-                                "alpha": "#alpha",
-                                "controls": [
-                                    {
-                                        "text@hud.preserved_text": {}
-                                    }
-                                ],
-                                "bindings": [
-                                    {
-                                        "binding_name": "#hud_text_background_alpha",
-                                        "binding_name_override": "#alpha"
-                                    }
-                                ]
-                            }
-                        }
-                    ],
-                    "bindings": [
-                        {
-                            "binding_type": "view",
-                            "source_control_name": "$control_name",
-                            "source_property_name": "(not (('§!' + #preserved_text) - $update_string = '§!'))",
-                            "target_property_name": "#visible"
-                        }
-                    ]
-                }
-            }
-        ]
-    },
-    "text_cache": {
-        "type": "panel",
-        "size": [
-            0,
-            0
-        ],
-        "bindings": [
-            {
-                "binding_name": "#hud_title_text_string"
-            },
-            {
-                "binding_name": "#hud_title_text_string",
-                "binding_name_override": "#preserved_text",
-                "binding_condition": "visibility_changed"
-            },
-            {
-                "binding_type": "view",
-                "source_property_name": "(not (#hud_title_text_string = #preserved_text) and not ((('§!' + #hud_title_text_string) - $update_string) = ('§!' + #hud_title_text_string)))",
-                "target_property_name": "#visible"
-            }
-        ]
-    },
-    "text_box_panel": {
-        "type": "stack_panel",
-        "orientation": "horizontal",
-        "size": [
-            "100%c",
-            "100%cm"
-        ],
-        "controls": [
-            {
-                "box_5@hud.Chamfer_box": {
-                    "$control_name": "($pos + '_box_text_cache_5')",
-                    "$update_string": "('§Ø' + $pos + '5')"
-                }
-            },
-            {
-                "box_4@hud.Chamfer_box": {
-                    "$control_name": "($pos + '_box_text_cache_4')",
-                    "$update_string": "('§Ø' + $pos + '4')"
-                }
-            },
-            {
-                "box_3@hud.Chamfer_box": {
-                    "$control_name": "($pos + '_box_text_cache_3')",
-                    "$update_string": "('§Ø' + $pos + '3')"
-                }
-            },
-            {
-                "box_2@hud.Chamfer_box": {
-                    "$control_name": "($pos + '_box_text_cache_2')",
-                    "$update_string": "('§Ø' + $pos + '2')"
-                }
-            },
-            {
-                "box_1@hud.Chamfer_box": {
-                    "$control_name": "($pos + '_box_text_cache_1')",
-                    "$update_string": "('§Ø' + $pos + '1')"
-                }
-            }
-        ]
-    },
     "hud_title_text": {
-        "bindings": [
-            {
-                "binding_name": "#hud_title_text_string"
-            },
-            {
-                "binding_type": "view",
-                "source_property_name": "((('§!' + #hud_title_text_string) - '§Ø') = ('§!' + #hud_title_text_string))",
-                "target_property_name": "#visible"
-            }
-        ]
+        "ignored": true
     },
+    "boss_health_grid@capi_bossbar.bossbar_box": {},
     "root_panel": {
         "modifications": [
             {
@@ -174,224 +11,30 @@
                 "operation": "insert_front",
                 "value": [
                     {
-                        "title_cache": {
-                            "type": "panel",
-                            "controls": [
-                                {
-                                    " r_box_text_cache@hud.text_cache": {
-                                        "$update_string": "§Ø r1"
-                                    }
-                                },
-                                {
-                                    " l_box_text_cache@hud.text_cache": {
-                                        "$update_string": "§Ø l1"
-                                    }
-                                },
-                                {
-                                    "tr_box_text_cache_1@hud.text_cache": {
-                                        "$update_string": "§Øtr1"
-                                    }
-                                },
-                                {
-                                    "tr_box_text_cache_2@hud.text_cache": {
-                                        "$update_string": "§Øtr2"
-                                    }
-                                },
-                                {
-                                    "tr_box_text_cache_3@hud.text_cache": {
-                                        "$update_string": "§Øtr3"
-                                    }
-                                },
-                                {
-                                    "tr_box_text_cache_4@hud.text_cache": {
-                                        "$update_string": "§Øtr4"
-                                    }
-                                },
-                                {
-                                    "tr_box_text_cache_5@hud.text_cache": {
-                                        "$update_string": "§Øtr5"
-                                    }
-                                },
-                                {
-                                    "br_box_text_cache_1@hud.text_cache": {
-                                        "$update_string": "§Øbr1"
-                                    }
-                                },
-                                {
-                                    "br_box_text_cache_2@hud.text_cache": {
-                                        "$update_string": "§Øbr2"
-                                    }
-                                },
-                                {
-                                    "br_box_text_cache_3@hud.text_cache": {
-                                        "$update_string": "§Øbr3"
-                                    }
-                                },
-                                {
-                                    "br_box_text_cache_4@hud.text_cache": {
-                                        "$update_string": "§Øbr4"
-                                    }
-                                },
-                                {
-                                    "br_box_text_cache_5@hud.text_cache": {
-                                        "$update_string": "§Øbr5"
-                                    }
-                                },
-                                {
-                                    "tl_box_text_cache_1@hud.text_cache": {
-                                        "$update_string": "§Øtl1"
-                                    }
-                                },
-                                {
-                                    "tl_box_text_cache_2@hud.text_cache": {
-                                        "$update_string": "§Øtl2"
-                                    }
-                                },
-                                {
-                                    "tl_box_text_cache_3@hud.text_cache": {
-                                        "$update_string": "§Øtl3"
-                                    }
-                                },
-                                {
-                                    "tl_box_text_cache_4@hud.text_cache": {
-                                        "$update_string": "§Øtl4"
-                                    }
-                                },
-                                {
-                                    "tl_box_text_cache_5@hud.text_cache": {
-                                        "$update_string": "§Øtl5"
-                                    }
-                                },
-                                {
-                                    "bl_box_text_cache_1@hud.text_cache": {
-                                        "$update_string": "§Øbl1"
-                                    }
-                                },
-                                {
-                                    "bl_box_text_cache_2@hud.text_cache": {
-                                        "$update_string": "§Øbl2"
-                                    }
-                                },
-                                {
-                                    "bl_box_text_cache_3@hud.text_cache": {
-                                        "$update_string": "§Øbl3"
-                                    }
-                                },
-                                {
-                                    "bl_box_text_cache_4@hud.text_cache": {
-                                        "$update_string": "§Øbl4"
-                                    }
-                                },
-                                {
-                                    "bl_box_text_cache_5@hud.text_cache": {
-                                        "$update_string": "§Øbl5"
-                                    }
-                                },
-                                {
-                                    " t_box_text_cache_1@hud.text_cache": {
-                                        "$update_string": "§Ø t1"
-                                    }
-                                },
-                                {
-                                    " t_box_text_cache_2@hud.text_cache": {
-                                        "$update_string": "§Ø t2"
-                                    }
-                                },
-                                {
-                                    " t_box_text_cache_3@hud.text_cache": {
-                                        "$update_string": "§Ø t3"
-                                    }
-                                },
-                                {
-                                    " t_box_text_cache_4@hud.text_cache": {
-                                        "$update_string": "§Ø t4"
-                                    }
-                                },
-                                {
-                                    " t_box_text_cache_5@hud.text_cache": {
-                                        "$update_string": "§Ø t5"
-                                    }
-                                }
-                            ]
-                        }
+                        "title_cache@capi_label.label_cache": {}
                     },
                     {
-                        "text_box": {
+                        "text_box@capi_label.text_box": {}
+                    },
+                    {
+                        "bossbar_cache@capi_bossbar.bossbar_cache": {}
+                    },
+                    {
+                        "image_factory": {
                             "type": "panel",
-                            "controls": [
+                            "factory": {
+                                "name": "hud_apple_factory",
+                                "control_name": "hud.hud_apple"
+                            },
+                            "bindings": [
                                 {
-                                    "middle_right_text_box@hud.box": {
-                                        "$control_name": " r_box_text_cache",
-                                        "$update_string": "§Ø r1",
-                                        "$tob": "center",
-                                        "anchor_from": "right_middle",
-                                        "anchor_to": "right_middle"
-                                    }
+                                    "binding_name": "#hud_title_text_string",
+                                    "binding_name_override": "#trigger"
                                 },
                                 {
-                                    "middle_left_text_box@hud.box": {
-                                        "$control_name": " l_box_text_cache",
-                                        "$update_string": "§Ø l1",
-                                        "$tob": "center",
-                                        "anchor_from": "left_middle",
-                                        "anchor_to": "left_middle"
-                                    }
-                                },
-                                {
-                                    "top_right_text_box_panel_classic@hud.text_box_panel": {
-                                        "$pos": "tr",
-                                        "$tob": "top_middle",
-                                        "offset": [
-                                            -4,
-                                            0
-                                        ],
-                                        "anchor_from": "top_right",
-                                        "anchor_to": "top_right"
-                                    }
-                                },
-                                {
-                                    "bottom_right_text_box_panel_classic@hud.text_box_panel": {
-                                        "$pos": "br",
-                                        "$tob": "bottom_middle",
-                                        "offset": [
-                                            -4,
-                                            0
-                                        ],
-                                        "anchor_from": "bottom_right",
-                                        "anchor_to": "bottom_right"
-                                    }
-                                },
-                                {
-                                    "top_left_text_box_panel_classic@hud.text_box_panel": {
-                                        "$pos": "tl",
-                                        "$tob": "top_middle",
-                                        "offset": [
-                                            4,
-                                            0
-                                        ],
-                                        "anchor_from": "top_left",
-                                        "anchor_to": "top_left"
-                                    }
-                                },
-                                {
-                                    "bottom_left_right_text_box_panel_classic@hud.text_box_panel": {
-                                        "$pos": "bl",
-                                        "$tob": "bottom_middle",
-                                        "offset": [
-                                            4,
-                                            0
-                                        ],
-                                        "anchor_from": "bottom_left",
-                                        "anchor_to": "bottom_left"
-                                    }
-                                },
-                                {
-                                    "top_middle_text_box_panel_classic@hud.text_box_panel": {
-                                        "$pos": " t",
-                                        "$tob": "top_middle",
-                                        "anchor_from": "top_middle",
-                                        "anchor_to": "top_middle"
-                                    }
+                                    "binding_type": "view",
+                                    "source_property_name": "(#trigger = 'START') * 1",
+                                    "target_property_name": "#collection_length"
                                 }
                             ]
                         }
@@ -399,5 +42,15 @@
                 ]
             }
         ]
-    }
+    },
+            
+                "hud_apple": {
+                    "type": "image",
+                    "texture": "textures/items/apple",
+                    "size": [
+                        32,
+                        32
+                    ]
+                }
+            
 }
